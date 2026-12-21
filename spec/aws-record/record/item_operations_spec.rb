@@ -965,6 +965,62 @@ module Aws
           )
         end
       end
+
+      describe 'non-integer values for an integer key' do
+        let(:model) do
+          Class.new do
+            include(Aws::Record)
+
+            set_table_name('TestTable')
+            integer_attr(:id, hash_key: true)
+            string_attr(:body)
+          end
+        end
+
+        let(:client) { Aws::DynamoDB::Client.new(stub_responses: true) }
+
+        let(:item) do
+          model.configure_client(client: client)
+          client.stub_responses(:scan, items: [{ 'id' => BigDecimal('1.5'), 'body' => 'foo' }])
+          model.scan.to_a.first
+        end
+
+        def write_or_read_requests(client)
+          client.api_requests.map { |r| r[:operation_name] } - [:scan]
+        end
+
+        it 'does not truncate the key when loading an item' do
+          expect(item.id).to eq(BigDecimal('1.5'))
+        end
+
+        it 'raises on reload! without sending a request' do
+          expect { item.reload! }.to raise_error(ArgumentError)
+          expect(write_or_read_requests(client)).to be_empty
+        end
+
+        it 'raises on save! without sending a request' do
+          item.body = 'bar'
+          expect { item.save! }.to raise_error(ArgumentError)
+          expect(write_or_read_requests(client)).to be_empty
+        end
+
+        it 'raises on save!(force: true) without sending a request' do
+          expect { item.save!(force: true) }.to raise_error(ArgumentError)
+          expect(write_or_read_requests(client)).to be_empty
+        end
+
+        it 'raises on delete! without sending a request' do
+          expect { item.delete! }.to raise_error(ArgumentError)
+          expect(write_or_read_requests(client)).to be_empty
+        end
+
+        it 'raises on find with a non-integer string without sending a request' do
+          model.configure_client(client: client)
+          expect { model.find(id: '1.5') }.to raise_error(ArgumentError)
+          expect { model.find(id: 'abc') }.to raise_error(ArgumentError)
+          expect(client.api_requests).to be_empty
+        end
+      end
     end
   end
 end

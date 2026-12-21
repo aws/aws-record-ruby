@@ -17,7 +17,8 @@ module Aws
           when Numeric
             # Do not truncate non-integral numbers (e.g. BigDecimal('1.5') to 1),
             # which could otherwise target a different item when used as a key.
-            raw_value == raw_value.to_i ? raw_value.to_i : raw_value
+            integer = raw_value.to_i
+            raw_value == integer ? integer : raw_value
           when String
             # Unlike String#to_i, do not ignore trailing characters ("1.5" to 1).
             Integer(raw_value, 10, exception: false) || raw_value
@@ -33,7 +34,7 @@ module Aws
           elsif integer.is_a?(Integer)
             integer
           else
-            msg = "expected an Integer value or nil, got #{integer.class}"
+            msg = "expected an Integer value or nil, got #{integer.inspect} (#{integer.class})"
             raise ArgumentError, msg
           end
         end
