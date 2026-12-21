@@ -35,6 +35,12 @@ module Aws
               expect(@marshaler.type_cast(1.5)).to eq(1.5)
             end
 
+            it 'does not truncate non-integer strings' do
+              expect(@marshaler.type_cast('1.5')).to eq('1.5')
+              expect(@marshaler.type_cast('1abc')).to eq('1abc')
+              expect(@marshaler.type_cast('abc')).to eq('abc')
+            end
+
             it 'type casts values that do not directly respond to to_i' do
               indirect = Class.new do
                 def to_s
@@ -63,6 +69,8 @@ module Aws
             it 'raises instead of truncating non-integral numerics' do
               expect { @marshaler.serialize(BigDecimal('1.5')) }.to raise_error(ArgumentError)
               expect { @marshaler.serialize(1.5) }.to raise_error(ArgumentError)
+              expect { @marshaler.serialize('1.5') }.to raise_error(ArgumentError)
+              expect { @marshaler.serialize('abc') }.to raise_error(ArgumentError)
             end
 
             it 'raises when type_cast does not return the expected type' do

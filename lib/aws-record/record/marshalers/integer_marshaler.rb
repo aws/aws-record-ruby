@@ -18,6 +18,9 @@ module Aws
             # Do not truncate non-integral numbers (e.g. BigDecimal('1.5') to 1),
             # which could otherwise target a different item when used as a key.
             raw_value == raw_value.to_i ? raw_value.to_i : raw_value
+          when String
+            # Unlike String#to_i, do not ignore trailing characters ("1.5" to 1).
+            Integer(raw_value, 10, exception: false) || raw_value
           else
             raw_value.respond_to?(:to_i) ? raw_value.to_i : raw_value.to_s.to_i
           end

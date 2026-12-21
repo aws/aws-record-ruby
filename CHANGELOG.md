@@ -1,7 +1,7 @@
 Unreleased Changes
 ------------------
 
-* Issue - `IntegerMarshaler` no longer truncates non-integral numeric values (e.g. `1.5` to `1`); serializing them now raises `ArgumentError`.
+* Issue - `IntegerMarshaler` no longer truncates non-integral numeric values or non-integer strings (e.g. `1.5` or `"1.5"` to `1`); serializing them now raises `ArgumentError`.
 
 2.15.3 (2026-10-02)
 ------------------
