@@ -14,6 +14,10 @@ module Aws
             nil
           when Integer
             raw_value
+          when Numeric
+            # Do not truncate non-integral numbers (e.g. BigDecimal('1.5') to 1),
+            # which could otherwise target a different item when used as a key.
+            raw_value == raw_value.to_i ? raw_value.to_i : raw_value
           else
             raw_value.respond_to?(:to_i) ? raw_value.to_i : raw_value.to_s.to_i
           end

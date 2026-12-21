@@ -25,6 +25,16 @@ module Aws
               expect(@marshaler.type_cast(1)).to eq(1)
             end
 
+            it 'casts integral numerics to an integer' do
+              expect(@marshaler.type_cast(BigDecimal('2'))).to eq(2)
+              expect(@marshaler.type_cast(2.0)).to be_a(Integer)
+            end
+
+            it 'does not truncate non-integral numerics' do
+              expect(@marshaler.type_cast(BigDecimal('1.5'))).to eq(BigDecimal('1.5'))
+              expect(@marshaler.type_cast(1.5)).to eq(1.5)
+            end
+
             it 'type casts values that do not directly respond to to_i' do
               indirect = Class.new do
                 def to_s
@@ -43,6 +53,16 @@ module Aws
 
             it 'serializes integers with the numeric type' do
               expect(@marshaler.serialize(3)).to eq(3)
+            end
+
+            it 'serializes integral non-Integer numerics' do
+              expect(@marshaler.serialize(BigDecimal('2'))).to eq(2)
+              expect(@marshaler.serialize(2.0)).to eq(2)
+            end
+
+            it 'raises instead of truncating non-integral numerics' do
+              expect { @marshaler.serialize(BigDecimal('1.5')) }.to raise_error(ArgumentError)
+              expect { @marshaler.serialize(1.5) }.to raise_error(ArgumentError)
             end
 
             it 'raises when type_cast does not return the expected type' do

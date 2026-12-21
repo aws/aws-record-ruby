@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - `IntegerMarshaler` no longer truncates non-integral numeric values (e.g. `1.5` to `1`); serializing them now raises `ArgumentError`.
+
 2.15.3 (2026-10-02)
 ------------------
 * Issue - Fix the initializer for `NumericSetMarshaler`. (#163)
