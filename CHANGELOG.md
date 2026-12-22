@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+2.15.4 (2026-12-22)
+------------------
+
 * Issue - Persisting non-integral values assigned to integer attributes now raises `ArgumentError` instead of silently truncating them (e.g. `1.5` or `"1.5"` to `1`). This applies to all `integer_attr` attributes, not only keys: the getter now returns the original value (e.g. a `BigDecimal` loaded from DynamoDB) instead of a truncated `Integer`, and saving a non-key value such as `2.5` now raises instead of storing `2`.
 
 2.15.3 (2026-10-02)
