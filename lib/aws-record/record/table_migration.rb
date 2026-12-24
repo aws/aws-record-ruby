@@ -20,7 +20,7 @@ module Aws
         valid_model?(model)
         @model = model
         @client = opts[:client] || model.dynamodb_client || Aws::DynamoDB::Client.new
-        @client.config.user_agent_frameworks << 'aws-record'
+        ClientConfiguration.add_user_agent_framework(@client)
       end
 
       # This method calls
