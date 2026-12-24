@@ -9,7 +9,10 @@ module Aws
 
       let(:stub_client) do
         requests = api_requests
-        client = Aws::DynamoDB::Client.new(stub_responses: true)
+        client = Aws::DynamoDB::Client.new(
+          stub_responses: true,
+          user_agent_frameworks: []
+        )
         client.handle do |context|
           requests << context.params
           @handler.call(context)
@@ -51,6 +54,12 @@ module Aws
 
         it 'uses client set to model' do
           expect(TableMigration.new(model).client).to eq model_stub_client
+        end
+
+        it 'adds aws-record once when reusing a client' do
+          2.times { TableMigration.new(model, client: stub_client) }
+
+          expect(stub_client.config.user_agent_frameworks).to eq(['aws-record'])
         end
       end
 
