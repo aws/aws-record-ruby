@@ -74,7 +74,7 @@ module Aws
       # Indicates if all item keys have been processed.
       #
       # See {Batch.read} for example usage.
-      # @return [Boolean] +true+ if all item keys has been processed, +false+ otherwise.
+      # @return [Boolean] +true+ if all item keys have been processed, +false+ otherwise.
       def complete?
         unprocessed_keys.none?
       end

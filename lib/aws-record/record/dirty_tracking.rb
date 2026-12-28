@@ -21,7 +21,7 @@ module Aws
       #  model.name = 'Nick'
       #  model.name_dirty? # => true
       #
-      # @param [String, Symbol] name The name of the attribute to to check for dirty changes.
+      # @param [String, Symbol] name The name of the attribute to check for dirty changes.
       # @return [Boolean] +true+ if the specified attribute has any dirty changes, +false+ otherwise.
       def attribute_dirty?(name)
         @data.attribute_dirty?(name)
@@ -85,7 +85,7 @@ module Aws
         @data.attribute_dirty!(name)
       end
 
-      # Returns an array with the name of the attributes with dirty changes.
+      # Returns an array with the names of the attributes with dirty changes.
       #
       # @example
       #  class Model
