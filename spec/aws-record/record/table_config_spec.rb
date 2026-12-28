@@ -29,6 +29,26 @@ module Aws
         expect(cfg.client.config.user_agent_frameworks).to eq(['aws-record'])
       end
 
+      it 'adds its user agent framework when setting a client' do
+        cfg = TableConfig.define do |t|
+          t.model_class(TestModel)
+          t.read_capacity_units(1)
+          t.write_capacity_units(1)
+          t.client_options(stub_responses: true)
+        end
+        client = Aws::DynamoDB::Client.new(
+          stub_responses: true,
+          user_agent_frameworks: ['other-framework']
+        )
+
+        cfg.client = client
+
+        expect(cfg.client).to be(client)
+        expect(client.config.user_agent_frameworks).to eq(
+          %w[other-framework aws-record]
+        )
+      end
+
       it 'accepts a minimal set of table configuration inputs' do
         TableConfig.define do |t|
           t.model_class(TestModel)

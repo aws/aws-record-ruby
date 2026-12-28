@@ -4,7 +4,7 @@ module Aws
   module Record
     module ClientConfiguration
       # @api private
-      def self.add_user_agent_framework(client)
+      def self.register_user_agent_framework(client)
         frameworks = client.config.user_agent_frameworks
         frameworks << 'aws-record' unless frameworks.include?('aws-record')
         client
@@ -59,7 +59,7 @@ module Aws
       def _build_client(opts = {})
         provided_client = opts.delete(:client)
         client = provided_client || Aws::DynamoDB::Client.new(opts)
-        ClientConfiguration.add_user_agent_framework(client)
+        ClientConfiguration.register_user_agent_framework(client)
       end
     end
   end

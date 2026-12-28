@@ -61,6 +61,15 @@ module Aws
 
           expect(stub_client.config.user_agent_frameworks).to eq(['aws-record'])
         end
+
+        it 'adds aws-record when setting a client' do
+          migration = TableMigration.new(model)
+
+          migration.client = stub_client
+
+          expect(migration.client).to be(stub_client)
+          expect(stub_client.config.user_agent_frameworks).to eq(['aws-record'])
+        end
       end
 
       context 'Migration Operations' do
