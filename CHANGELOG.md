@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+2.15.5 (2026-12-29)
+------------------
+
 * Issue - Avoid duplicate `aws-record` entries in client User-Agent framework lists.
 
 2.15.4 (2026-12-22)
