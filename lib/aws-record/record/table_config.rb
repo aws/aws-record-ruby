@@ -89,7 +89,11 @@ module Aws
     #   end
     #
     class TableConfig
-      attr_accessor :client
+      attr_reader :client
+
+      def client=(client)
+        @client = ClientConfiguration.register_user_agent_framework(client)
+      end
 
       class << self
         # Creates a new table configuration, using a DSL in the provided block.
@@ -187,8 +191,7 @@ module Aws
 
       # @api private
       def configure_client
-        @client = Aws::DynamoDB::Client.new(@client_options)
-        @client.config.user_agent_frameworks << 'aws-record'
+        self.client = Aws::DynamoDB::Client.new(@client_options)
       end
 
       # @api private

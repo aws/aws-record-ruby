@@ -32,6 +32,28 @@ module Aws
           expect(child_model.dynamodb_client).not_to eql(parent_model.dynamodb_client)
         end
       end
+
+      context 'user agent frameworks' do
+        let(:model) do
+          Class.new do
+            include(Aws::Record)
+          end
+        end
+        let(:stub_client) do
+          Aws::DynamoDB::Client.new(
+            stub_responses: true,
+            user_agent_frameworks: ['other-framework']
+          )
+        end
+
+        it 'adds aws-record once when reusing a client' do
+          2.times { model.configure_client(client: stub_client) }
+
+          expect(stub_client.config.user_agent_frameworks).to eq(
+            %w[other-framework aws-record]
+          )
+        end
+      end
     end
   end
 end

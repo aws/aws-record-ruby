@@ -7,7 +7,11 @@ module Aws
       #   @return [Aws::DynamoDB::Client] the
       #     {http://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DynamoDB/Client.html Aws::DynamoDB::Client}
       #     class used by this table migration instance.
-      attr_accessor :client
+      attr_reader :client
+
+      def client=(client)
+        @client = ClientConfiguration.register_user_agent_framework(client)
+      end
 
       # @param [Aws::Record] model a model class that includes {Aws::Record}.
       # @param [Hash] opts
@@ -19,8 +23,7 @@ module Aws
       def initialize(model, opts = {})
         valid_model?(model)
         @model = model
-        @client = opts[:client] || model.dynamodb_client || Aws::DynamoDB::Client.new
-        @client.config.user_agent_frameworks << 'aws-record'
+        self.client = opts[:client] || model.dynamodb_client || Aws::DynamoDB::Client.new
       end
 
       # This method calls
